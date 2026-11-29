@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Desk · Khởi đầu dự án</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">S<span>Support Desk</span></a><span class="tag">ĐỀ TÀI 07</span></header>
+  <main>
+    <div class="eyebrow">HỆ THỐNG HỖ TRỢ YÊU CẦU KHÁCH HÀNG</div>
+    <h1>Mọi yêu cầu.<br>Một nơi theo dõi.</h1>
+    <p class="intro">Tiếp nhận, phân công và theo dõi tiến độ hỗ trợ. Đây là trang khởi đầu của dự án; chức năng xử lý yêu cầu đang được xây dựng.</p>
+    <div class="milestone"><span class="dot"></span>Ngày 1 · Hoàn thiện nền tảng</div>
+    <section class="grid" aria-label="Các thành phần hệ thống">
+      <article><span class="number">01 / TIẾP NHẬN</span><h2>Support API</h2><p>Nền tảng cho tạo, tra cứu và cập nhật yêu cầu.</p><span class="badge">Đã có bộ khung</span></article>
+      <article><span class="number">02 / PHÂN CÔNG</span><h2>Assignment Worker</h2><p>Xử lý công việc từ RabbitMQ theo quy tắc phân công.</p><span class="badge muted">Chưa kết nối queue</span></article>
+      <article><span class="number">03 / CẬP NHẬT</span><h2>Notifications</h2><p>Thông báo thay đổi đến người dùng qua SignalR.</p><span class="badge muted">Đã có Hub · Chưa gửi sự kiện</span></article>
+    </section>
+    <section class="connection"><div><h2>Kiểm tra kết nối API</h2><p id="api-state" role="status" aria-live="polite">Đang kiểm tra…</p></div><button id="retry" type="button">Kiểm tra lại <span aria-hidden="true">↗</span></button></section>
+    <section class="next"><span class="number">BƯỚC TIẾP THEO</span><h2>Từ bộ khung đến yêu cầu đầu tiên.</h2><p>Thiết kế database → Tạo yêu cầu → Xem danh sách và chi tiết → Kết nối RabbitMQ.</p></section>
+  </main>
+  <footer>Support Desk <span>ASP.NET Core · RabbitMQ · SignalR · PostgreSQL</span></footer>
+</body>
+</html>
