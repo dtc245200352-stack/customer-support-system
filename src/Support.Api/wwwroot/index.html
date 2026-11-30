@@ -12,15 +12,16 @@
   <main>
     <div class="eyebrow">HỆ THỐNG HỖ TRỢ YÊU CẦU KHÁCH HÀNG</div>
     <h1>Mọi yêu cầu.<br>Một nơi theo dõi.</h1>
-    <p class="intro">Tiếp nhận, phân công và theo dõi tiến độ hỗ trợ. Đây là trang khởi đầu của dự án; chức năng xử lý yêu cầu đang được xây dựng.</p>
-    <div class="milestone"><span class="dot"></span>Ngày 1 · Hoàn thiện nền tảng</div>
+    <p class="intro">Gửi và tra cứu yêu cầu trong không gian riêng của bạn. Đăng nhập để bắt đầu; phân công tự động và thông báo trực tiếp đang được phát triển.</p>
+    <a class="desk-link" href="/desk.html">Mở không gian hỗ trợ →</a>
+    <div class="milestone"><span class="dot"></span>Mốc ngày 5 · Tài khoản và quản lý yêu cầu</div>
     <section class="grid" aria-label="Các thành phần hệ thống">
-      <article><span class="number">01 / TIẾP NHẬN</span><h2>Support API</h2><p>Nền tảng cho tạo, tra cứu và cập nhật yêu cầu.</p><span class="badge">Đã có bộ khung</span></article>
+      <article><span class="number">01 / TIẾP NHẬN</span><h2>Support API</h2><p>Tạo và tra cứu yêu cầu; lưu database và kiểm tra quyền.</p><span class="badge">Đã có tài khoản và dữ liệu thật</span></article>
       <article><span class="number">02 / PHÂN CÔNG</span><h2>Assignment Worker</h2><p>Xử lý công việc từ RabbitMQ theo quy tắc phân công.</p><span class="badge muted">Chưa kết nối queue</span></article>
       <article><span class="number">03 / CẬP NHẬT</span><h2>Notifications</h2><p>Thông báo thay đổi đến người dùng qua SignalR.</p><span class="badge muted">Đã có Hub · Chưa gửi sự kiện</span></article>
     </section>
     <section class="connection"><div><h2>Kiểm tra kết nối API</h2><p id="api-state" role="status" aria-live="polite">Đang kiểm tra…</p></div><button id="retry" type="button">Kiểm tra lại <span aria-hidden="true">↗</span></button></section>
-    <section class="next"><span class="number">BƯỚC TIẾP THEO</span><h2>Từ bộ khung đến yêu cầu đầu tiên.</h2><p>Thiết kế database → Tạo yêu cầu → Xem danh sách và chi tiết → Kết nối RabbitMQ.</p></section>
+    <section class="next"><span class="number">BƯỚC TIẾP THEO</span><h2>Đưa yêu cầu đến đúng nhóm.</h2><p>Gửi sự kiện chờ xử lý → RabbitMQ → Worker phân công → Thông báo cập nhật.</p></section>
   </main>
   <footer>Support Desk <span>ASP.NET Core · RabbitMQ · SignalR · PostgreSQL</span></footer>
 </body>

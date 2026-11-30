@@ -1,4 +1,4 @@
-name: Foundation checks
+name: Build and acceptance checks
 on:
   push:
   pull_request:
@@ -7,6 +7,27 @@ permissions:
 jobs:
   build-and-smoke:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: support_ci_tests
+          POSTGRES_USER: support
+          POSTGRES_PASSWORD: ephemeral-ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U support -d support_ci_tests"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: ephemeral-ci-only-password
+      POSTGRES_DB: support
+      TEST_DATABASE_NAME: support_ci_tests
+      Seed__Password: EphemeralTestOnly7!
+      ASPNETCORE_ENVIRONMENT: Development
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -18,3 +39,4 @@ jobs:
       - run: dotnet restore CustomerSupport.slnx
       - run: dotnet build CustomerSupport.slnx --no-restore
       - run: python3 scripts/smoke.py
+      - run: python3 scripts/integration.py

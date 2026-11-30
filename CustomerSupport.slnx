@@ -4,6 +4,7 @@
     <Project Path="src/Support.AssignmentWorker/Support.AssignmentWorker.csproj" />
     <Project Path="src/Support.Contracts/Support.Contracts.csproj" />
     <Project Path="src/Support.Domain/Support.Domain.csproj" />
+    <Project Path="src/Support.Infrastructure/Support.Infrastructure.csproj" />
     <Project Path="src/Support.Notifications/Support.Notifications.csproj" />
   </Folder>
 </Solution>

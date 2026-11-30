@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Desk · Yêu cầu hỗ trợ</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/desk.css">
+  <script src="/desk.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">S<span>Support Desk</span></a><span class="tag">KHÔNG GIAN HỖ TRỢ</span></header>
+  <main>
+    <div class="eyebrow">LUÔN CÓ NƠI ĐỂ BẮT ĐẦU</div>
+    <h1 class="desk-title">Chúng tôi có thể<br>giúp gì cho bạn?</h1>
+    <p class="intro">Gửi vấn đề bạn gặp phải và theo dõi từng yêu cầu trong một không gian riêng.</p>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="auth-panel" class="auth-grid">
+      <article>
+        <span class="number">CHÀO MỪNG TRỞ LẠI</span><h2>Đăng nhập</h2>
+        <form id="login-form">
+          <label>Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+          <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+          <button class="primary" type="submit">Đăng nhập</button>
+        </form>
+      </article>
+      <article>
+        <span class="number">LẦN ĐẦU SỬ DỤNG?</span><h2>Tạo tài khoản khách hàng</h2>
+        <form id="register-form">
+          <label>Tên hiển thị<input name="displayName" autocomplete="name" required minlength="2" maxlength="100"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>Mật khẩu<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="password-hint"></label>
+          <small id="password-hint">Từ 12 ký tự, gồm chữ hoa, chữ thường và số.</small>
+          <button class="primary" type="submit">Tạo tài khoản</button>
+        </form>
+      </article>
+    </section>
+    <section id="workspace" hidden>
+      <div class="account"><div><span class="number">ĐÃ ĐĂNG NHẬP</span><h2 id="account-name"></h2><p id="account-role"></p></div><button id="logout" type="button">Đăng xuất</button></div>
+      <div class="workspace-grid">
+        <section class="ticket-panel">
+          <h2>Yêu cầu trong phạm vi của bạn</h2>
+          <form id="filters" class="filters">
+            <label class="search">Tìm tiêu đề hoặc mã<input name="search" placeholder="Nhập từ khóa…" maxlength="200"></label>
+            <label>Trạng thái<select name="status"><option value="">Tất cả</option value="New">Mới tiếp nhận</option><option value="Assigned">Đã phân công</option><option value="InProgress">Đang xử lý</option><option value="Resolved">Đã giải quyết</option></select></label>
+            <label>Ưu tiên<select name="priority"><option value="">Tất cả</option><option value="Low">Thấp</option><option value="Normal">Bình thường</option><option value="High">Cao</option><option value="Urgent">Khẩn cấp</option></select></label>
+            <button class="primary" type="submit">Áp dụng</button>
+          </form>
+          <p id="list-state" role="status" aria-live="polite"></p>
+          <div id="ticket-list"></div>
+          <nav class="pagination" aria-label="Phân trang"><button id="previous" type="button">← Trước</button><span id="page-label"></span><button id="next" type="button">Sau →</button></nav>
+        </section>
+        <article id="create-panel">
+          <span class="number">BẮT ĐẦU MỘT YÊU CẦU</span><h2>Bạn cần hỗ trợ gì?</h2>
+          <form id="create-form">
+            <label>Tiêu đề<input name="title" required minlength="5" maxlength="200" placeholder="Tóm tắt vấn đề của bạn"></label>
+            <label>Nội dung<textarea name="description" rows="5" required minlength="10" maxlength="5000" placeholder="Mô tả vấn đề và thông tin liên quan"></textarea></label>
+            <label>Danh mục<select name="category"><option value="Technical">Kỹ thuật</option><option value="Billing">Thanh toán</option><option value="General">Hỗ trợ chung</option></select></label>
+            <label>Mức ưu tiên<select name="priority"><option value="Normal">Bình thường</option><option value="Low">Thấp</option><option value="High">Cao</option><option value="Urgent">Khẩn cấp</option></select></label>
+            <button class="primary" type="submit">Gửi yêu cầu</button>
+          </form>
+        </article>
+      </div>
+      <article id="detail-panel" hidden tabindex="-1">
+        <span class="number">CHI TIẾT YÊU CẦU</span><h2 id="detail-title"></h2><p id="detail-meta"></p><p id="detail-description"></p>
+        <h3>Lịch sử</h3><ol id="history"></ol>
+      </article>
+      <p class="stage-note">Phiên bản hiện tại hỗ trợ tiếp nhận và tra cứu. Phân công tự động, cập nhật trạng thái và thông báo trực tiếp sẽ được bổ sung ở mốc tiếp theo.</p>
+    </section>
+  </main>
+  <footer>Support Desk<span>Tiếp nhận rõ ràng · Theo dõi thuận tiện</span></footer>
+</body>
+</html>

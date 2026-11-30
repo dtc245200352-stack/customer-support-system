@@ -1,5 +1,7 @@
 # Kế hoạch 21 ngày
 
+**Cập nhật 30/11/2026:** đã hoàn thành gộp phạm vi ngày 2–5 theo yêu cầu. Bảng dưới là lịch dự kiến ban đầu; xem [tiến độ thực tế](progress.md). Mốc tiếp theo là ngày 6.
+
 Mốc bắt đầu thực hiện: 29/11/2026, múi giờ Việt Nam. Ngày 21: 19/12/2026. Đây là lịch nội bộ, cần điều chỉnh theo hạn nộp chính thức và thời gian thực tế.
 
 | Ngày | Ngày tháng | Công việc | Điều kiện hoàn tất |

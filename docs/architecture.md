@@ -1,5 +1,11 @@
 # Kiến trúc dự kiến
 
+## Cập nhật đến ngày 5
+
+API đã kết nối PostgreSQL qua `Support.Infrastructure`, có Identity/cookie/CSRF, tạo và tra cứu ticket theo quyền. Tạo ticket lưu history và outbox trong một transaction. Có migration, seed và giao diện cơ bản. Xem [ERD hiện tại](database.md) và [kiểm chứng](verification-day5.md). Publisher/Worker/Notification consumer và PATCH status vẫn chưa triển khai.
+
+Phần “Hiện trạng ngày 1” bên dưới được giữ làm lịch sử; sơ đồ kiến trúc đích vẫn là hướng thực hiện cho các mốc còn lại.
+
 ## Hiện trạng ngày 1
 
 Ba tiến trình có thể khởi động độc lập. Support API phục vụ trang tĩnh và endpoint thông tin dự án. Worker chỉ chờ hủy, chưa consume. Notifications có Hub rỗng. Domain/Contracts mới có enum và bản nháp sự kiện. Chưa có truy cập database, publisher, outbox hoặc luồng ticket.

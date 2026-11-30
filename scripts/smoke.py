@@ -8,6 +8,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from settings import api_environment
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -36,7 +37,7 @@ try:
         log = tempfile.TemporaryFile(mode="w+")
         process = subprocess.Popen(
             ["dotnet", str(dll), "--urls", url], cwd=project_dir,
-            stdout=log, stderr=subprocess.STDOUT,
+            stdout=log, stderr=subprocess.STDOUT, env=api_environment(),
         )
         processes.append((process, log))
         deadline = time.monotonic() + 30
@@ -44,7 +45,8 @@ try:
             try:
                 _, body = request(url + "/health")
                 health = json.loads(body)
-                if health["service"] != name or health["stage"] != "foundation":
+                expected_stage = "day5" if name == "Support.Api" else "foundation"
+                if health["service"] != name or health["stage"] != expected_stage:
                     raise RuntimeError(f"Unexpected health response: {health}")
                 break
             except (urllib.error.URLError, TimeoutError):
@@ -53,7 +55,7 @@ try:
                     raise RuntimeError(f"{name} failed to start:\n{log.read()}")
                 time.sleep(0.2)
         urls[name] = url
-        print(f"PASS {name}: HTTP liveness (foundation only)")
+        print(f"PASS {name}: HTTP liveness")
 
     _, html = request(urls["Support.Api"] + "/")
     assert 'lang="vi"' in html.decode() and b"/app.js" in html
